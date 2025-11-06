@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= shopName %> - Customer Survey</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <h1><%= shopName %> Customer Survey</h1>
+
+    <form action="/survey_submitted" method="POST">
+      <label>First name:</label>
+      <input type="text" name="first" required>
+
+      <label>Surname:</label>
+      <input type="text" name="last" required>
+
+      <label>Email address:</label>
+      <input type="email" name="email" required>
+
+      <label>How old are you?</label>
+      <input type="number" name="age" min="16" max="120" required>
+
+      <label>Which of the following drinks categories do you consume?</label>
+      <% for (let i = 0; i < productCategories.length; i++) { %>
+        <div>
+          <input
+            type="radio"
+            id="cat_<%= i %>"
+            name="category"
+            value="<%= productCategories[i] %>"
+            required
+          >
+          <label for="cat_<%= i %>"><%= productCategories[i] %></label>
+        </div>
+      <% } %>
+
+      <label>
+        <input type="checkbox" name="student" value="true">
+        Are you a student?
+      </label>
+
+      <input type="submit" value="Submit Survey">
+    </form>
+
+    <footer>
+      © <%= new Date().getFullYear() %> <%= shopName %>
+    </footer>
+  </body>
+</html>

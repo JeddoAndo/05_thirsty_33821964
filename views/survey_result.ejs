@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= shopName %> - Survey Results</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <h1>Thank you for completing our survey!</h1>
+
+    <div class="confirmation-card">
+      <h2><%= first %> <%= last %></h2>
+      <p>Email: <strong><%= email %></strong></p>
+      <p>Age: <strong><%= age %></strong></p>
+      <p>Favourite category: <strong><%= category %></strong></p>
+      <p>Student: <strong><%= isStudent %></strong></p>
+    </div>
+
+    <a href="/" class="home-button">Back to Home</a>
+
+    <footer>
+      © <%= new Date().getFullYear() %> <%= shopName %>
+    </footer>
+  </body>
+</html>

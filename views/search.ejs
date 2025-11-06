@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title><%=shopName%></title>
+        <link rel="stylesheet" href="/styles.css">
+    </head>
+    <body>
+        <h1>Search <%=shopName%></h1>
+        
+        <form action="/search_result" method="GET">
+            <label for="search_box">Search term:</label>
+            <input id="search_box" type="text" name="search_text">
+
+            <label for="category">Category:</label>
+            <input id="category" type="text" name="category">
+
+            <input type="submit" value="OK">
+        </form>
+
+    <footer>
+      © <%= new Date().getFullYear() %> <%= shopName %>
+    </footer>
+    </body>
+</html>

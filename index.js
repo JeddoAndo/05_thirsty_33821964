@@ -1,4 +1,8 @@
-// Setup express and ejs
+// -----------------------------------
+// index.js - Main server entry point
+// -----------------------------------
+
+// Setup express and ejs dependencies
 var express = require('express');
 var ejs = require('ejs');
 
@@ -12,10 +16,10 @@ app.set('view engine', 'ejs');
 // Serve static files (like CSS) from "public"
 app.use(express.static('public'));
 
-// Set up the body parser
+// Set up the body parser middleware (for POST requests)
 app.use(express.urlencoded({ extended: true}));
 
-// Load the route handlers
+// Import and mount main route handlers
 const mainRoutes = require("./routes/main");
 app.use('/', mainRoutes);
 

@@ -5,18 +5,25 @@
         <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
+        <!-- Page heading dynamically includes the shop name -->
         <h1>Search <%=shopName%></h1>
         
+        <!-- Search form: sends data to /search_result using GET method -->
         <form action="/search_result" method="GET">
+
+            <!-- Text input for search keywords -->
             <label for="search_box">Search term:</label>
             <input id="search_box" type="text" name="search_text">
 
+            <!-- Text input for drink category -->
             <label for="category">Category:</label>
             <input id="category" type="text" name="category">
 
+            <!-- Submit button triggers the form request -->
             <input type="submit" value="OK">
         </form>
-
+    
+    <!-- Footer dynamically displays the current year and shop name -->
     <footer>
       © <%= new Date().getFullYear() %> <%= shopName %>
     </footer>

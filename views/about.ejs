@@ -5,14 +5,17 @@
         <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
+        <!-- Short description about the business -->
         <h1>About <%=shopName%></h1>
         <p>We sell all sorts of refreshing beverages for hardworking students!</p>
 
         <h2>Our Shop Locations</h2>
 
-        <ul>
+      <!-- Dynamically generate a list of shop branches using data from shopData.shops -->
+      <ul>
       <% for (let i = 0; i < shops.length; i++) { %>
         <li>
+          <!-- Each shop displays its name, manager, and address -->
           <strong><%= shops[i].location %></strong><br>
           Manager: <%= shops[i].manager %><br>
           Address: <%= shops[i].address %>
@@ -20,6 +23,7 @@
       <% } %>
     </ul>
 
+    <!-- Simple footer showing the current year and shop name -->
     <footer>
       © <%= new Date().getFullYear() %> <%= shopName %>
     </footer>

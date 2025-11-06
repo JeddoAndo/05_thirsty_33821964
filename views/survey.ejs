@@ -7,7 +7,10 @@
   <body>
     <h1><%= shopName %> Customer Survey</h1>
 
+    <!-- Customer survey form: collects user details and preferences -->
     <form action="/survey_submitted" method="POST">
+
+      <!-- Basic personal information -->
       <label>First name:</label>
       <input type="text" name="first" required>
 
@@ -20,6 +23,7 @@
       <label>How old are you?</label>
       <input type="number" name="age" min="16" max="120" required>
 
+      <!-- Dynamically list all drink categories using the productCategories array -->
       <label>Which of the following drinks categories do you consume?</label>
       <% for (let i = 0; i < productCategories.length; i++) { %>
         <div>
@@ -34,11 +38,13 @@
         </div>
       <% } %>
 
+      <!-- Checkbox for student status -->
       <label>
         <input type="checkbox" name="student" value="true">
         Are you a student?
       </label>
 
+      <!-- Submit button sends form data to the /survey_submitted route -->
       <input type="submit" value="Submit Survey">
     </form>
 
